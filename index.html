@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board</title>
+  <meta name="description" content="Minimal kanban board that lives in your browser">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Task Board</h1>
+    <input id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+    <div class="actions">
+      <button id="export" class="ghost" title="Download tasks as JSON">Export</button>
+      <label class="ghost" title="Load tasks from JSON">Import<input id="import" type="file" accept="application/json" hidden></label>
+    </div>
+  </header>
+
+  <form id="new-task" class="new-task" autocomplete="off">
+    <input id="title" placeholder="What needs to be done?" maxlength="140" required>
+    <select id="priority" aria-label="Priority">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+    <input id="due" type="date" aria-label="Due date">
+    <button type="submit">Add</button>
+  </form>
+
+  <main id="board" class="board">
+    <section class="column" data-status="todo">
+      <h2>To do <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="doing">
+      <h2>In progress <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="done">
+      <h2>Done <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+  </main>
+
+  <template id="card-tpl">
+    <li class="card" draggable="true">
+      <div class="card-top">
+        <span class="badge"></span>
+        <button class="delete" title="Delete" aria-label="Delete task">×</button>
+      </div>
+      <p class="card-title" contenteditable="true" spellcheck="false"></p>
+      <div class="card-meta">
+        <span class="due"></span>
+        <span class="move">
+          <button class="prev" aria-label="Move left">‹</button>
+          <button class="next" aria-label="Move right">›</button>
+        </span>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
